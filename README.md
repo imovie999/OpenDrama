@@ -1,6 +1,6 @@
 # OpenDrama Studio
 
-**OpenDrama Studio 是一款开源的可视化互动剧创作工具。** 无需编程，你就能在画布上拖放视频和图片、添加选项、连接剧情分支，让观众通过自己的选择决定故事走向和结局。
+**OpenDrama Studio 是一款开源的可视化互动剧创作工具。** 无需编程，你就能在画布上拖放视频和图片、添加选项、连接剧情分支，让观众通过自己的选择决定故事走向和结局。[演示地址](https://isupervideo.com/drama)
 
 [用三张图做出第一个双结局故事](docs/guides/getting-started.md) · [编辑器操作指南](docs/guides/editor-workflow.md) · [文档中心](docs/README.md) · [SDK 接入](docs/sdk/embedding.md)
 
