@@ -1,0 +1,678 @@
+  <header class="studio-toolbar">
+    <div class="studio-start"></div>
+    <span id="save-slot"></span>
+    <div class="studio-actions">
+      <button type="button" id="drawer-media" class="drawer-toggle" title="资源" aria-label="资源" data-icon="folder"></button>
+      <button type="button" id="drawer-detail" class="drawer-toggle" title="属性" aria-label="属性" data-icon="panel"></button>
+      <button type="button" id="btn-undo" class="" title="撤销 (Ctrl+Z)" aria-label="撤销 (Ctrl+Z)" data-icon="undo"></button>
+      <button type="button" id="btn-redo" class="" title="恢复 (Ctrl+Y)" aria-label="恢复 (Ctrl+Y)" data-icon="redo"></button>
+      <button type="button" id="find-node" class="" title="查找片段" aria-label="查找片段" data-icon="search"><span>查找片段</span></button>
+      <button type="button" id="check-story" class="" title="剧情检查" aria-label="剧情检查" data-icon="inspect"><span>剧情检查</span></button>
+      <button type="button" id="btn-auto-layout" class="" title="自动排版 (Alt+L)" aria-label="自动排版 (Alt+L)" data-icon="layout"></button>
+      <div class="studio-zoom">
+        <button type="button" id="btn-zoom-out" class="" title="缩小" aria-label="缩小" data-icon="minus"></button>
+        <button type="button" id="zoom-label" data-menu="缩放" title="缩放">100%</button>
+        <button type="button" id="btn-zoom-in" class="" title="放大" aria-label="放大" data-icon="plus"></button>
+        <button type="button" id="btn-zoom-fit" class="" title="适配全部片段" aria-label="适配全部片段" data-icon="fit"></button>
+      </div>
+    </div>
+    <div class="studio-end">
+      <button type="button" id="btn-theme" aria-label="暗色主题">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="theme-moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
+          <g class="theme-sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
+      <button type="button" id="btn-play-start" data-icon="play" title="从头试玩 (Alt+R)">试玩</button>
+      <button type="button" data-menu="试玩" data-icon="down" aria-label="试玩选项" title="试玩选项"></button>
+      <button type="button" id="quick-export">导出</button>
+    </div>
+  </header>
+
+  <!-- Stable command targets for the host SDK and the File menu. -->
+  <div hidden>
+    <button id="toggle-map" type="button" aria-pressed="true"></button>
+    <input id="blueprint-file-input" type="file" accept=".json,application/json" />
+    <button id="btn-save-as" type="button" hidden>另存为…</button>
+    <button id="btn-disk-save" type="button" hidden>保存到磁盘</button>
+    <button id="btn-export-share" type="button">导出与分享</button>
+    <button id="btn-work-library" aria-expanded="false" type="button">作品库</button>
+    <button id="btn-toggle-media-panel" type="button">资料库</button>
+    <button id="project-new" type="button" hidden>新建项目</button>
+    <button id="project-manager" type="button" hidden>项目库</button>
+  </div>
+
+  <!-- ==================== 主工作区 ==================== -->
+    <div id="arrange-tools" class="tool-row" role="group" aria-label="排列所选片段" hidden>
+      <span id="selected-count"></span>
+      <button data-axis="x" data-align="0" title="左对齐" aria-label="左对齐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v18 M7 6h13v4H7z M7 14h8v4H7z"/></svg></button>
+      <button data-axis="x" data-align="0.5" title="水平居中" aria-label="水平居中"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 4v4m0 4v4 M3 6h18v4H3z M7 14h10v4H7z"/></svg></button>
+      <button data-axis="x" data-align="1" title="右对齐" aria-label="右对齐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3v18 M4 6h13v4H4z M9 14h8v4H9z"/></svg></button>
+      <button data-axis="y" data-align="0" title="顶对齐" aria-label="顶对齐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18 M6 7v13h4V7z M14 7v8h4V7z"/></svg></button>
+      <button data-axis="y" data-align="0.5" title="垂直居中" aria-label="垂直居中"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4m4 0h4m4 0h4 M6 3v18h4V3z M14 7v10h4V7z"/></svg></button>
+      <button data-axis="y" data-align="1" title="底对齐" aria-label="底对齐"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M6 4v13h4V4z M14 9v8h4V9z"/></svg></button>
+      <button data-axis="x" data-align="space" title="水平等距" aria-label="水平等距"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16m18-16v16 M7 7h3v10H7z M14 7h3v10h-3z"/></svg></button>
+      <button data-axis="y" data-align="space" title="垂直等距" aria-label="垂直等距"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16M4 21h16 M7 7h10v3H7z M7 14h10v3H7z"/></svg></button>
+    </div>
+  <dialog id="node-finder" aria-labelledby="finder-title">
+    <div class="tool-row"><strong id="finder-title"></strong><button id="finder-close">关闭</button></div>
+    <input type="search" placeholder="搜索片段、素材或选项" aria-label="搜索片段、素材或选项"/>
+    <div id="finder-results"></div>
+  </dialog>
+
+  <main id="workspace" class="relative flex-1 w-full overflow-hidden blueprint-grid">
+    <div class="dock-split" role="separator" tabindex="0" aria-orientation="vertical" aria-label="资源栏宽度" aria-valuemin="282" data-resize="library" title="拖动调整资源栏宽度，双击恢复"></div>
+    <div class="dock-split" role="separator" tabindex="0" aria-orientation="vertical" aria-label="属性栏宽度" aria-valuemin="352" data-resize="detail" title="拖动调整属性栏宽度，双击恢复"></div>
+    <!-- 无限画布视口 -->
+    <div id="canvas-viewport" class="absolute inset-0 overflow-hidden cursor-grab active:cursor-grabbing">
+      <div id="snap-x" class="snap-guide" hidden></div>
+      <div id="snap-y" class="snap-guide" hidden></div>
+      <div id="canvas-world" class="absolute top-0 left-0 origin-top-left" style="transform: translate(0px, 0px) scale(1);">
+        <svg id="arrows-svg" class="overflow-visible" width="1" height="1" style="position: absolute; top: 0; left: 0; z-index: 3; pointer-events: none;">
+          <defs>
+            <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"></path>
+            </marker>
+            <marker id="arrow-soft-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"></path>
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"></path>
+            </marker>
+            <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"></path>
+            </marker>
+          </defs>
+          <g id="arrows-group"></g>
+          <g id="temp-connection-group"></g>
+        </svg>
+
+        <div id="nodes-layer" class="relative" style="z-index: 5;"></div>
+      </div>
+    </div>
+
+    <canvas width="336" height="204" id="overview-map" tabindex="0" aria-label="剧情小地图，点击定位或拖动视口，方向键平移" title="点击定位 · 拖动视口 · 方向键平移"></canvas>
+    <div id="selection-rect" hidden></div>
+    <!-- 底部提示条 -->
+    <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 pointer-events-none hidden md:flex items-center gap-2 bg-white/95 backdrop-blur-sm border border-slate-200 px-4 py-1.5 rounded-full text-[11px] text-slate-600 shadow-sm whitespace-nowrap">
+      <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+      <span>Shift 框选 · Alt 暂停吸附 · 双击连线改名</span>
+    </div>
+
+    <!-- ==================== 2. 左侧悬浮窗：资料库 & 按键样式 ==================== -->
+    <aside id="media-panel" class="floating-panel absolute flex flex-col bg-white/97 backdrop-blur-md rounded-xl border border-slate-200 overflow-visible" style="left: 14px; top: 14px; width: 320px; min-width: 280px; height: calc(100% - 28px); z-index: 30;">
+      <!-- 8 方向缩放手柄 -->
+      <div class="panel-resizer panel-resizer-n" data-dir="n"></div>
+      <div class="panel-resizer panel-resizer-s" data-dir="s"></div>
+      <div class="panel-resizer panel-resizer-e" data-dir="e"></div>
+      <div class="panel-resizer panel-resizer-w" data-dir="w"></div>
+      <div class="panel-resizer panel-resizer-ne" data-dir="ne"></div>
+      <div class="panel-resizer panel-resizer-nw" data-dir="nw"></div>
+      <div class="panel-resizer panel-resizer-se" data-dir="se"></div>
+      <div class="panel-resizer panel-resizer-sw" data-dir="sw"></div>
+
+      <div class="flex flex-col w-full h-full rounded-xl overflow-hidden">
+        <!-- 2.1 窗口标题栏 -->
+        <div id="media-panel-header" class="px-3 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 cursor-move shrink-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 2h9v12H3z M3 6V4h7l2 2h7v2"/></svg>
+            <h2 class="text-xs font-bold text-slate-800 truncate">创作资源</h2><span id="selection-info" class="text-xs text-muted-foreground whitespace-nowrap"></span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-media-reset-dock" type="button" class="px-1.5 py-0.5 rounded hover:bg-slate-200 text-[10px] text-slate-500 cursor-pointer">停靠</button>
+            <button id="btn-media-collapse" type="button" class="px-1.5 py-0.5 rounded hover:bg-slate-200 text-[10px] text-slate-500 cursor-pointer">收起</button>
+          </div>
+        </div>
+
+        <!-- 面板主体 -->
+        <div id="media-panel-body" class="flex-1 flex flex-col min-h-0 overflow-hidden">
+          <!-- 2.2 双标签页切换栏 -->
+          <div class="p-2 border-b border-slate-100 shrink-0">
+            <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-lg">
+              <button id="tab-btn-media" aria-pressed="true" type="button" class="py-1.5 rounded-md text-xs font-semibold bg-white text-blue-700 shadow-sm transition cursor-pointer">资料库</button>
+              <button id="tab-btn-buttons" aria-pressed="false" type="button" class="py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-800 transition cursor-pointer">按键样式</button>
+            </div>
+          </div>
+
+          <!-- 2.3 Tab 1: 资料库 -->
+          <div id="tab-panel-media" class="flex-1 flex flex-col min-h-0 overflow-hidden">
+            <div class="asset-import">
+              <input id="bin-file-input" type="file" accept="video/mp4,video/webm,image/png,image/jpeg,image/webp" multiple hidden />
+              <button id="bin-dropzone" type="button" title="也可直接拖入或粘贴视频和图片"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>导入素材</button>
+              <button data-url-toggle type="button" class="pane-icon" aria-label="添加视频链接" title="添加视频链接" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+            </div>
+            <div class="media-url" hidden>
+              <input id="bin-url-input" type="text" aria-label="素材视频链接" placeholder="粘贴 MP4 或 M3U8 链接"/>
+              <button id="btn-add-url-asset" type="button">添加</button>
+            </div>
+            <div class="media-filter">
+              <label class="asset-search"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M15 15l5.5 5.5"/></svg><input id="asset-query" type="search" placeholder="搜索素材" aria-label="搜索素材"/></label>
+              <drama-select id="asset-kind" title="筛选素材">
+                <option value="all">全部</option><option value="video">视频</option><option value="image">图片</option>
+                <option value="demo">示例</option><option value="used">已使用</option><option value="unused">未使用</option>
+              </drama-select>
+            </div>
+            <!-- 素材统计与排列工具条（严格单行不溢出） -->
+            <div class="asset-sort">
+              <span id="asset-count-badge" class="text-[11px] font-semibold text-slate-600 whitespace-nowrap shrink-0">4 个素材</span>
+              <div class="flex items-center gap-1 shrink-0">
+                <drama-select id="media-sort-select" title="排列方式" class="px-1.5 py-1 text-[11px] font-medium text-slate-700 bg-white border border-slate-200 rounded-md focus:outline-none focus:border-blue-500 cursor-pointer">
+                  <option value="default">默认顺序</option>
+                  <option value="name-asc">名称 A→Z</option>
+                  <option value="name-desc">名称 Z→A</option>
+                  <option value="newest">最新添加</option>
+                  <option value="oldest">最早添加</option>
+                  <option value="type">按类型</option>
+                </drama-select>
+                <div class="flex items-center bg-slate-200/70 rounded-md p-0.5">
+                  <button id="btn-media-view-list" type="button" title="列表视图" class="w-6 h-5 rounded flex items-center justify-center bg-white text-blue-600 shadow-sm transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <path d="M2.5 4h11M2.5 8h11M2.5 12h11"/>
+                    </svg>
+                  </button>
+                  <button id="btn-media-view-grid" type="button" title="宫格视图" class="w-6 h-5 rounded flex items-center justify-center text-slate-500 hover:text-slate-800 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                      <rect x="2" y="2" width="4.8" height="4.8" rx="1"/>
+                      <rect x="9.2" y="2" width="4.8" height="4.8" rx="1"/>
+                      <rect x="2" y="9.2" width="4.8" height="4.8" rx="1"/>
+                      <rect x="9.2" y="9.2" width="4.8" height="4.8" rx="1"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 素材列表区（可独立垂直滚动） -->
+            <div id="media-list" class="flex-1 overflow-y-auto p-3 pt-2.5 space-y-2 min-h-0"></div>
+          </div>
+
+          <!-- 2.4 Tab 2: 按键样式库 -->
+          <div id="tab-panel-buttons" class="hidden flex-1 flex-col min-h-0 overflow-hidden">
+            <p class="pane-note">点击添加分支，拖到按键上可换样式。</p>
+            <div id="button-presets-list" class="flex-1 overflow-y-auto p-3 space-y-2.5 min-h-0"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== 4. 右侧悬浮窗：选中节点属性 & 16:9 舞台 ==================== -->
+    <aside id="inspector-panel" class="floating-panel hidden absolute flex-col bg-white/97 backdrop-blur-md rounded-xl border border-slate-200 overflow-visible" style="right: 14px; top: 14px; width: 360px; min-width: 300px; height: calc(100% - 28px); z-index: 31;">
+      <div class="panel-resizer panel-resizer-n" data-dir="n"></div>
+      <div class="panel-resizer panel-resizer-s" data-dir="s"></div>
+      <div class="panel-resizer panel-resizer-e" data-dir="e"></div>
+      <div class="panel-resizer panel-resizer-w" data-dir="w"></div>
+      <div class="panel-resizer panel-resizer-ne" data-dir="ne"></div>
+      <div class="panel-resizer panel-resizer-nw" data-dir="nw"></div>
+      <div class="panel-resizer panel-resizer-se" data-dir="se"></div>
+      <div class="panel-resizer panel-resizer-sw" data-dir="sw"></div>
+
+      <div class="flex flex-col w-full h-full rounded-xl overflow-hidden">
+        <div id="inspector-panel-header" class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 cursor-move shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="inspector-status-dot" class="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0"></span>
+            <label class="scene-title" title="点击修改片段名称">
+              <input id="inspector-title-input" type="text" aria-label="片段名称" placeholder="未命名片段"/>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l12-12 4 4L8 20H4zM14 6l4 4"/></svg>
+            </label>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="btn-inspector-preview" type="button" class="pane-icon" aria-label="预览当前片段" title="预览当前片段" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l13 8-13 8z"/></svg></button>
+            <button id="edit-interactions" type="button" aria-expanded="false" class="pane-interactions">互动</button>
+            <button id="btn-inspector-reset-dock" type="button" class="px-1.5 py-0.5 rounded hover:bg-slate-200 text-[10px] text-slate-500 cursor-pointer">停靠</button>
+            <button id="btn-inspector-collapse" type="button" class="px-1.5 py-0.5 rounded hover:bg-slate-200 text-[10px] text-slate-500 cursor-pointer">收起</button>
+            <button id="btn-inspector-close" type="button" class="pane-icon" aria-label="关闭属性面板" title="关闭属性面板" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+          </div>
+        </div>
+
+        <div id="inspector-panel-body" class="flex-1 overflow-y-auto p-3.5 space-y-4 min-h-0">
+          <div class="scene-media">
+            <div class="scene-source">
+              <span id="inspector-media-filename" class="truncate">未绑定素材</span>
+              <button id="btn-inspector-upload-trigger" type="button">绑定素材</button>
+              <button data-url-toggle type="button" class="pane-icon" aria-label="添加视频链接" title="添加视频链接" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
+              <button id="btn-inspector-clear-media" type="button" class="pane-icon" aria-label="解除素材绑定" title="解除素材绑定" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18l12-12"/></svg></button>
+            </div>
+            <div class="media-url" hidden>
+              <input id="inspector-url-input" type="text" aria-label="片段视频链接" placeholder="粘贴 MP4 或 M3U8 链接"/>
+              <button id="btn-inspector-apply-url" type="button">应用</button>
+            </div>
+            <input id="inspector-file-input" type="file" accept="video/mp4,video/webm,image/png,image/jpeg,image/webp" class="hidden" />
+
+            <div id="inspector-stage-container" class="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-950 border-2 border-slate-200 shadow-inner select-none">
+              <video id="inspector-video-el" class="w-full h-full object-contain hidden bg-black" playsinline muted></video>
+              <img id="inspector-img-el" class="w-full h-full object-contain hidden pointer-events-none" alt="预览" />
+              <div id="inspector-demo-el" class="w-full h-full hidden flex-col items-center justify-center text-white p-4 text-center pointer-events-none">
+                <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] mb-1">示例视频素材</span>
+                <span id="inspector-demo-name" class="text-sm font-bold drop-shadow"></span>
+              </div>
+              <div id="inspector-media-empty" class="w-full h-full flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-900 to-slate-950">
+                <button id="btn-empty-upload" type="button"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 15l5-5 5 5 3-3 5 5M15 9h.1"/></svg>选择或拖入视频、图片</button>
+              </div>
+
+              <div id="inspector-guide-x" class="hidden absolute top-0 bottom-0 w-px bg-cyan-400 shadow-[0_0_6px_#22d3ee] pointer-events-none z-20"></div>
+              <div id="inspector-guide-y" class="hidden absolute left-0 right-0 h-px bg-pink-400 shadow-[0_0_6px_#f472b6] pointer-events-none z-20"></div>
+              <div id="inspector-stage-overlay" class="absolute inset-0 z-10 overflow-hidden"></div>
+              <div id="inspector-stage-drop-hint" class="hidden absolute inset-1.5 rounded-lg border-2 border-dashed border-sky-400 bg-sky-500/15 pointer-events-none z-30 items-center justify-center">
+                <span class="px-2.5 py-1 rounded-full bg-slate-900/90 text-sky-300 text-[11px] font-semibold">松开鼠标放置按键并自动连线</span>
+              </div>
+            </div>
+
+            <div id="stage-transport" class="stage-transport" role="group" aria-label="视频播放控制" hidden>
+              <input type="range" min="0" step="any" aria-label="视频播放进度" />
+              <button type="button" data-offset="start" aria-label="跳到开头" title="跳到开头">Ⅰ‹</button>
+              <button type="button" data-offset="-1" aria-label="后退一秒" title="后退一秒">‹</button>
+              <button type="button" data-action="play" aria-label="播放">▷</button>
+              <button type="button" data-offset="1" aria-label="前进一秒" title="前进一秒">›</button>
+              <button type="button" data-offset="end" aria-label="跳到结尾" title="跳到结尾">›Ⅰ</button>
+              <output>0:00 / 0:00</output>
+            </div>
+            <div class="event-tracks" hidden></div>
+
+            <div class="stage-tools">
+              <span>按键布局</span>
+              <button data-quick-layout="stack" type="button" class="pane-icon btn-quick-layout" aria-label="居中纵排" title="居中纵排" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v6H5zM5 14h14v6H5z"/></svg></button>
+              <button data-quick-layout="bottom" type="button" class="pane-icon btn-quick-layout" aria-label="底部并排" title="底部并排" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h8v6H2zM14 13h8v6h-8z"/></svg></button>
+              <button data-quick-layout="split" type="button" class="pane-icon btn-quick-layout" aria-label="左右对称" title="左右对称" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h7v12H2zM15 6h7v12h-7z"/></svg></button>
+              <button id="btn-open-large-stage" type="button" class="pane-icon" aria-label="放大舞台" title="放大舞台" ><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+            </div>
+          </div>
+          <section class="branch-section">
+            <div class="branch-heading">
+              <h3>分支 <span id="choice-count"></span></h3>
+              <button id="btn-add-choice" type="button">＋ 添加分支</button>
+            </div>
+            <div id="inspector-choices-list"></div>
+          </section>
+          <!-- 选中按键属性控制 -->
+          <div class="tool-row inspector-sections">
+            <button data-section="branches" aria-pressed="true">触发设置</button>
+            <button data-section="appearance" aria-pressed="false">按键样式</button>
+          </div>
+          <div id="choice-style-editor" class="hidden choice-fields space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">按键文案</label>
+                <input id="cse-label-input" aria-label="按键文案" type="text" placeholder="可留空，仅显示图片" class="h-7 w-full px-2 py-1 text-xs bg-white border border-slate-200 rounded-md focus:outline-none focus:border-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">跳转目标</label>
+                <drama-select id="cse-target-select" title="跳转目标" class="block w-full min-w-0"></drama-select>
+              </div>
+            </div>
+
+            <div data-field="appearance">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">预设风格</label>
+              <div id="cse-style-chips" class="flex flex-wrap gap-1"></div>
+            </div>
+
+            <div data-field="branches">
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">出现时机</label>
+              <div class="grid grid-cols-4 gap-1">
+                <button data-timing="ended" type="button" class="cse-timing-btn py-1 rounded-md text-[11px] font-medium border cursor-pointer">视频播完</button>
+                <button data-timing="last3s" type="button" class="cse-timing-btn py-1 rounded-md text-[11px] font-medium border cursor-pointer">最后3秒</button>
+                <button data-timing="always" type="button" class="cse-timing-btn py-1 rounded-md text-[11px] font-medium border cursor-pointer">全程显示</button>
+                <button data-timing="at" type="button" class="cse-timing-btn py-1 rounded-md text-[11px] font-medium border cursor-pointer">指定时间</button>
+              </div>
+              <div class="trigger-options" hidden>
+                <label id="cse-playback-label" hidden>互动出现时 <select id="cse-playback" class="px-2 py-1 border rounded-md"><option value="continue">继续播放</option><option value="pause">暂停播放</option></select></label>
+                <label>触发秒数 <input id="cse-at-seconds" type="number" min="0" step="0.1" placeholder="秒" class="w-20 px-2 py-1 border rounded-md" /></label>
+                <button id="cse-use-playhead" type="button" class="px-2 py-1 rounded-md border text-blue-700">使用当前时间 <span id="cse-playhead">0.0</span> 秒</button>
+              </div>
+            </div>
+
+            <div data-field="appearance" class="grid grid-cols-2 gap-2.5">
+              <div>
+                <div class="flex justify-between text-[11px] mb-0.5">
+                  <span class="font-semibold text-slate-600">字号缩放</span>
+                  <span id="cse-scale-val" class="font-mono text-slate-500">100%</span>
+                </div>
+                <input id="cse-scale-slider" type="range" min="0.7" max="1.6" step="0.05" value="1" class="w-full accent-blue-600 cursor-pointer" />
+              </div>
+              <div>
+                <div class="flex justify-between text-[11px] mb-0.5">
+                  <span class="font-semibold text-slate-600">不透明度</span>
+                  <span id="cse-opacity-val" class="font-mono text-slate-500">100%</span>
+                </div>
+                <input id="cse-opacity-slider" type="range" min="0.3" max="1" step="0.05" value="1" class="w-full accent-blue-600 cursor-pointer" />
+              </div>
+            </div>
+
+            <details class="advanced-style" data-field="appearance">
+              <summary>尺寸、角度与颜色</summary>
+              <div id="cse-coords-badge"></div>
+              <div class="grid grid-cols-2 gap-2"><label class="text-[11px] text-slate-600">宽度 %<input id="cse-custom-widthPct" type="number" min="1" max="100" class="w-full border border-slate-200 rounded px-2 py-1" /></label>
+<label class="text-[11px] text-slate-600">高度 %（0 为自动）<input id="cse-custom-heightPct" type="number" min="0" max="100" class="w-full border border-slate-200 rounded px-2 py-1" /></label>
+<label class="text-[11px] text-slate-600">旋转角度 °<input id="cse-custom-rotation" type="number" min="-180" max="180" class="w-full border border-slate-200 rounded px-2 py-1" /></label>
+<label class="text-[11px] text-slate-600">自定义圆角 px（0 为默认）<input id="cse-custom-radius" type="number" min="0" max="200" class="w-full border border-slate-200 rounded px-2 py-1" /></label>
+<label class="text-[11px] text-slate-600">背景颜色<input id="cse-custom-backgroundColor" type="color" min="0" max="0" class="w-full border border-slate-200 rounded px-2 py-1" /></label>
+<label class="text-[11px] text-slate-600">文字颜色<input id="cse-custom-textColor" type="color" min="0" max="0" class="w-full border border-slate-200 rounded px-2 py-1" /></label>
+              </div>
+            </details>
+            <details class="advanced-style" data-field="appearance">
+              <summary>按键图片</summary>
+              <span class="block text-[11px] text-slate-600 mb-1">PNG / JPG / WebP，最大 10 MB</span>
+              <input id="delivery-image-upload" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+              <label id="cse-image-dropzone" class="drama-button-image-upload">
+                <input id="cse-image-upload" type="file" accept="image/png,image/jpeg,image/webp" aria-label="上传按键图片" />
+                <img id="cse-image-preview" alt="已上传的按键图片" hidden />
+                <svg id="cse-image-cloud" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17a5 5 0 0 1-1-9.9 6 6 0 0 1 11.6 1.5A4.3 4.3 0 0 1 18 17M12 12v9m-4-5 4-4 4 4"/></svg>
+                <span>拖入文件，或点击选择</span>
+              </label>
+              <p class="text-[10px] text-slate-500 mt-1">文案可留空，仅显示上传的图片样式</p>
+              <div class="flex justify-between text-[11px]"><span id="cse-image-status"></span><button id="cse-image-clear" type="button" class="text-blue-600">恢复自定义外观</button></div>
+            </details>
+            <div class="flex items-center justify-between pt-0.5">
+              <div data-field="appearance" class="flex items-center gap-2">
+                <label class="text-[11px] font-semibold text-slate-600">强调色</label>
+                <input id="cse-color-picker" type="color" value="#3b82f6" class="w-6 h-6 rounded border border-slate-300 cursor-pointer bg-white p-0.5" />
+                <button id="btn-cse-reset-color" type="button" class="text-[10px] text-slate-500 hover:text-blue-600 underline cursor-pointer">恢复默认</button>
+              </div>
+              <button id="btn-cse-delete" type="button" class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-medium cursor-pointer">删除按键</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ==================== 放大舞台弹窗 ==================== -->
+  <div id="stage-modal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-6">
+    <div class="w-full max-w-5xl bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700 text-[11px] font-bold">放大舞台</span>
+          <h3 id="large-stage-title" class="text-sm font-bold text-slate-800 truncate">未命名片段</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-large-stage-play" type="button" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-medium cursor-pointer">▶ 播放视频</button>
+          <button data-quick-layout="stack" type="button" class="btn-quick-layout px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 text-xs font-medium cursor-pointer">居中纵排</button>
+          <button data-quick-layout="bottom" type="button" class="btn-quick-layout px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 text-xs font-medium cursor-pointer">底部并排</button>
+          <button data-quick-layout="split" type="button" class="btn-quick-layout px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 text-xs font-medium cursor-pointer">左右对称</button>
+          <button id="btn-large-stage-close" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">完成</button>
+        </div>
+      </div>
+
+      <div class="px-4 py-2 bg-slate-900 border-b border-slate-800 flex items-center gap-2 overflow-x-auto">
+        <span class="text-[11px] text-slate-400 shrink-0">拖入或点击样式：</span>
+        <div id="large-stage-style-bar" class="flex items-center gap-2"></div>
+      </div>
+
+      <div class="p-4 bg-slate-950 flex-1 flex items-center justify-center overflow-auto">
+        <div id="large-stage-container" class="relative w-full max-w-4xl aspect-video rounded-xl overflow-hidden bg-black border border-slate-700 shadow-2xl select-none">
+          <video id="large-stage-video" class="w-full h-full object-contain hidden bg-black" playsinline muted></video>
+          <img id="large-stage-img" class="w-full h-full object-contain hidden pointer-events-none" alt="大屏预览" />
+          <div id="large-stage-demo" class="w-full h-full hidden flex-col items-center justify-center text-white p-6 text-center pointer-events-none">
+            <span class="px-3 py-1 rounded-full bg-white/15 text-xs mb-2">示例视频素材</span>
+            <span id="large-stage-demo-name" class="text-xl font-bold"></span>
+          </div>
+          <div id="large-stage-empty" class="w-full h-full hidden flex-col items-center justify-center text-slate-400 text-sm bg-gradient-to-br from-slate-900 to-slate-950">
+            <span>当前片段尚未绑定视频（可直接拖拽按键排版）</span>
+          </div>
+
+          <div id="large-guide-x" class="hidden absolute top-0 bottom-0 w-px bg-cyan-400 shadow-[0_0_8px_#22d3ee] pointer-events-none z-20"></div>
+          <div id="large-guide-y" class="hidden absolute left-0 right-0 h-px bg-pink-400 shadow-[0_0_8px_#f472b6] pointer-events-none z-20"></div>
+          <div id="large-stage-overlay" class="absolute inset-0 z-10 overflow-hidden"></div>
+          <div id="large-stage-drop-hint" class="hidden absolute inset-2 rounded-lg border-2 border-dashed border-sky-400 bg-sky-500/15 pointer-events-none z-30 items-center justify-center">
+            <span class="px-3 py-1.5 rounded-full bg-slate-900/90 text-sky-300 text-xs font-semibold">松开鼠标放置新按键并自动连线</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 影院试玩弹窗 ==================== -->
+  <div id="player-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-slate-950/88 backdrop-blur-md p-3 sm:p-6">
+    <div class="w-full max-w-4xl bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+      <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[11px] font-bold shrink-0">影院试玩</span>
+          <div id="player-breadcrumbs" class="flex items-center gap-1 text-xs text-slate-300 truncate"></div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="debug-toggle" aria-expanded="false" class="px-2 py-1 text-xs text-white">调试</button>
+          <button id="btn-player-skip" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">跳过到选项</button>
+          <button id="btn-player-replay-current" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">重播本段</button>
+          <button id="btn-player-restart" type="button" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">回到起点</button>
+          <button id="btn-player-close" type="button" class="px-2.5 py-1 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">关闭</button>
+        </div>
+      </div>
+
+      <div id="debug-controls" class="tool-row" hidden>
+        <span id="debug-stats"></span>
+        <button id="debug-back">上一步</button>
+        <button id="debug-jump">跳转片段</button>
+        <button id="debug-highlight" aria-pressed="false">标出热区</button>
+        <button id="debug-edit">编辑本段</button>
+      </div>
+      <div class="relative w-full aspect-video bg-black flex items-center justify-center overflow-hidden">
+        <div id="player-load-state" role="status" class="absolute inset-0 z-20 hidden flex-col items-center justify-center gap-3 bg-black/80 text-white">
+          <span id="player-load-spinner" class="drama-loading-spinner" aria-hidden="true"></span>
+          <span id="player-load-message" class="text-sm">视频加载中…</span>
+          <button id="btn-player-load-retry" type="button" class="hidden px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs cursor-pointer">重新加载</button>
+        </div>
+        <video id="player-video" class="w-full h-full object-contain hidden" playsinline controls></video>
+        <img id="player-image" class="w-full h-full object-contain hidden" alt="剧情画面" />
+
+        <div id="player-sim-stage" class="absolute inset-0 hidden flex-col items-center justify-center p-8 text-center">
+          <div id="player-sim-badge" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-medium mb-3 border border-white/20">示例素材播放中</div>
+          <h3 id="player-sim-title" class="text-2xl sm:text-3xl font-bold text-white drop-shadow mb-2">开场走廊</h3>
+          <p id="player-sim-subtitle" class="text-xs sm:text-sm text-white/75 mb-6 max-w-md"></p>
+          <div class="w-64 max-w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+            <div id="player-sim-bar" class="h-full bg-white rounded-full"></div>
+          </div>
+          <p class="text-[11px] text-white/60 mt-3">2 秒后自动弹出分支选项</p>
+        </div>
+
+        <div id="player-stage-overlay" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+        <div id="player-end-overlay" class="drama-ending hidden flex-col"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 导出 / 分享弹窗 ==================== -->
+  <div id="export-modal" class="fixed inset-0 z-[75] hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-3 sm:p-5">
+    <div class="w-full max-w-2xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center text-sm">🚀</span>
+          <div>
+            <h3 id="export-heading" class="text-sm font-bold text-slate-800">导出独立网页 &amp; 分享互动剧</h3>
+            <p id="export-summary" class="text-[11px] text-slate-500">生成纯净播放页或分享链接，点开直接体验互动剧</p>
+          </div>
+        </div>
+        <button id="btn-close-export" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">关闭</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- 本地文件检测提醒框 -->
+        <button id="export-check" class="text-xs text-blue-600"></button>
+        <div class="tool-row zip-row">
+          <button id="download-zip">下载网页发布包 ZIP</button>
+          <span role="status" id="zip-status">包含本地视频、图片和播放页，素材上限 512 MB</span>
+        </div>
+        <p id="export-notice" class="text-[11px] text-blue-700 bg-blue-50 border border-blue-100 rounded-lg px-3 py-2">JSON 保存服务器素材标识，导入时需登录有权限的账号获取播放地址；固定分享链接会自动获取新媒体地址；下载的独立 HTML 中媒体地址仍有有效期。</p>
+        <div id="export-local-warning" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-3.5 text-xs text-amber-900 space-y-1.5">
+          <div class="font-bold flex items-center gap-1.5 text-amber-800">
+            <span>⚠</span>
+            <span>检测到以下片段使用了本地文件（blob: 临时地址）：</span>
+          </div>
+          <div id="export-local-node-list" class="text-[11px] text-amber-800 font-medium bg-amber-100/70 rounded-lg px-2.5 py-1.5"></div>
+          <p class="text-[11px] text-amber-700 leading-relaxed">
+            本地临时文件无法通过网络链接被他人直接访问。建议：在节点中填入线上 <b>.mp4 / .m3u8</b> 链接；或勾选下方「转为相对路径」，把导出的 HTML 与 <code>videos/</code> 文件夹一起打包分享或上传。
+          </p>
+        </div>
+
+        <!-- 区块 A：导出独立 HTML 成品 -->
+        <section class="rounded-xl border border-blue-200 bg-blue-50/40 p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px]">下载</span>
+                <span>导出独立 HTML 成品（私有媒体地址临时有效）</span>
+              </h4>
+              <p class="text-[11px] text-slate-500 mt-0.5">只包含全屏纯净播放器与你的剧情数据，不含编辑器，双击或在任意浏览器打开即玩。</p>
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none bg-white/80 px-3 py-2 rounded-lg border border-blue-100">
+            <input id="chk-export-relative" type="checkbox" class="rounded accent-blue-600 w-3.5 h-3.5 cursor-pointer" />
+            <span>将本地文件转为相对路径 <code class="px-1 py-0.5 rounded bg-slate-100 text-blue-700 text-[11px]">./videos/文件名</code>（适合打包文件夹或静态托管）</span>
+          </label>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-download-html" type="button" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+              ⬇ 下载独立播放页 (.html)
+            </button>
+            <button id="btn-preview-standalone" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+              ▶ 新窗口纯净试看
+            </button>
+          </div>
+        </section>
+
+        <!-- 区块 B：生成分享链接 -->
+        <section class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5">
+          <div>
+            <h4 class="text-xs font-bold text-slate-800">固定短链接分享（推荐）</h4>
+            <p class="text-[11px] text-slate-500 mt-0.5">创建后任何持有链接的人均可观看本次发布的剧情与素材，无需登录。短地址不变，媒体地址自动续签；编辑后点击更新才会发布新版本。</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <input id="export-share-url-input" type="text" readonly class="flex-1 min-w-0 px-3 py-2 text-xs font-mono text-slate-700 bg-white border border-slate-200 rounded-lg focus:outline-none select-all" />
+            <button id="btn-copy-share-url" type="button" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold shrink-0 cursor-pointer">创建 / 更新并复制</button>
+          </div>
+
+          <button id="btn-revoke-drama-share" type="button" class="text-xs text-rose-600 disabled:opacity-40">停止分享</button>
+          <p class="text-[11px] text-slate-500">分享无自动到期时间。停止分享、删除或下架素材后不可继续获取播放地址。</p>
+          <div id="export-share-env-note" class="hidden rounded-lg bg-blue-50 border border-blue-100 px-3 py-2 text-[11px] text-blue-800 leading-relaxed">
+            当前页面运行在本地/临时预览环境（非公网网址）。如需发给他人直接点开，请点击上方<b>「下载独立播放页 (.html)」</b>，然后上传到任意静态托管或对象存储（如阿里云 OSS、Netlify Drop、Vercel 或你的网站服务器）即可获得永久公开网址。
+          </div>
+        </section>
+
+        <!-- 区块 C：导出 JSON 数据（可折叠） -->
+        <details id="export-json-details" class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+          <summary class="px-4 py-2.5 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer flex items-center justify-between select-none">
+            <span>📦 导出 JSON 蓝图（可重新导入编辑器）</span>
+            <span class="text-[11px] font-normal text-slate-400">点击展开 / 收起</span>
+          </summary>
+          <div class="p-3.5 space-y-2.5 border-t border-slate-200">
+            <div class="flex items-center justify-end gap-2">
+              <button id="btn-copy-json" type="button" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">复制 JSON</button>
+              <button id="btn-download-json" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold cursor-pointer">下载 .json</button>
+            </div>
+            <pre id="json-output" class="max-h-56 overflow-auto p-3 rounded-lg text-[11px] font-mono bg-slate-950 text-emerald-300 select-text"></pre>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 纯净全屏播放模式 (#play=...) ==================== -->
+  <div id="pure-player-root" class="fixed inset-0 z-[100] hidden bg-black items-center justify-center overflow-hidden">
+    <div id="pure-stage-frame" class="relative bg-black overflow-hidden shadow-2xl" style="width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16));">
+      <video id="pure-video" class="w-full h-full object-contain hidden bg-black" playsinline></video>
+      <img id="pure-image" class="w-full h-full object-contain hidden" alt="剧情画面" />
+
+      <div id="pure-sim-stage" class="absolute inset-0 hidden flex-col items-center justify-center p-8 text-center">
+        <div id="pure-sim-badge" class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-medium mb-3 border border-white/20">剧情播放中</div>
+        <h3 id="pure-sim-title" class="text-2xl sm:text-4xl font-bold text-white drop-shadow mb-2"></h3>
+        <p id="pure-sim-subtitle" class="text-xs sm:text-sm text-white/75 mb-6 max-w-md"></p>
+        <div class="w-64 max-w-full h-1.5 bg-white/20 rounded-full overflow-hidden">
+          <div id="pure-sim-bar" class="h-full bg-white rounded-full"></div>
+        </div>
+      </div>
+
+      <div id="pure-stage-overlay" class="absolute inset-0 pointer-events-none z-10 overflow-hidden"></div>
+
+      <!-- 开始封面（满足浏览器有声自动播放策略） -->
+      <div id="pure-start-cover" class="absolute inset-0 z-30 flex flex-col items-center justify-center bg-gradient-to-br from-slate-950/95 via-slate-900/90 to-blue-950/90 backdrop-blur-md p-6 text-center">
+        <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-semibold mb-3">互动剧体验</span>
+        <h1 id="pure-cover-title" class="text-2xl sm:text-4xl font-bold text-white mb-6 drop-shadow">互动剧</h1>
+        <button id="btn-pure-start" type="button" class="px-7 py-3 rounded-full bg-blue-600 hover:bg-blue-500 text-white text-sm sm:text-base font-bold shadow-xl transition transform hover:scale-105 cursor-pointer">
+          ▶ 点击开始体验
+        </button>
+      </div>
+
+      <!-- 终点遮罩 -->
+      <div id="pure-end-overlay" class="drama-ending hidden flex-col"></div>
+
+      <!-- 顶部悬浮控制条 -->
+      <div id="pure-top-controls" class="hidden absolute top-3 left-3 right-3 z-25 items-center justify-between gap-2 pointer-events-none">
+        <div id="pure-node-badge" class="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white/90 text-xs font-medium border border-white/15 truncate max-w-[55%]"></div>
+        <div class="flex items-center gap-1.5 pointer-events-auto">
+          <button id="btn-pure-replay" type="button" class="px-2.5 py-1 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md text-white text-[11px] border border-white/15 cursor-pointer">重播本段</button>
+          <button id="btn-pure-restart" type="button" class="px-2.5 py-1 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md text-white text-[11px] border border-white/15 cursor-pointer">回到起点</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 自定义右键菜单 & Toast -->
+  <div id="context-menu" class="fixed hidden z-[85] min-w-[208px] bg-white/98 backdrop-blur-md border border-slate-200 rounded-xl py-1.5 text-xs text-slate-700 select-none"></div>
+  <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-[95] flex flex-col items-center gap-2 pointer-events-none"></div>
+
+
+<dialog id="save-as" aria-labelledby="save-as-title">
+  <form>
+    <h2 id="save-as-title" class="text-base font-bold">另存为本地项目</h2>
+    <p class="text-xs leading-5 opacity-75">在所选位置新建文件夹，保存剧情和素材。外部视频链接仍需联网。当前项目保持打开。</p>
+    <label class="text-sm font-medium" for="copy-title">项目名称</label>
+    <input id="copy-title" required maxlength="60" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+    <p role="status" aria-live="polite" class="text-sm"></p>
+    <div class="flex justify-end gap-2 text-sm">
+      <button type="button" class="rounded-md border px-4 py-2">取消</button>
+      <a hidden target="_blank" rel="noopener noreferrer" class="rounded-md bg-blue-600 px-4 py-2 text-white">打开副本 ↗</a>
+      <button type="submit" class="rounded-md bg-blue-600 px-4 py-2 text-white disabled:opacity-50">选择位置并保存</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="project-folders" aria-labelledby="project-folders-title">
+  <div class="project-heading">
+    <h2 id="project-folders-title">项目库</h2>
+    <button type="button" data-close aria-label="关闭">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+    </button>
+  </div>
+  <div data-library>
+    <section>
+      <h3 data-source>我的项目</h3>
+      <ul aria-label="我的项目"></ul>
+    </section>
+    <section id="disk-projects" hidden>
+      <div class="project-heading">
+        <h3>本地磁盘</h3>
+        <button type="button" data-open>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 19V5h8l2 3h10v11z"/></svg>
+          打开项目文件夹…
+        </button>
+      </div>
+      <div data-recent></div>
+      <div data-missing></div>
+      <details data-history hidden><summary>历史备份</summary><div></div></details>
+      <p class="project-hint">仅打开可信文件夹。外部媒体链接仍需联网。</p>
+    </section>
+  </div>
+  <form hidden>
+    <label for="project-name">项目名称 <span class="project-hint">（选填）</span></label>
+    <input id="project-name" maxlength="40" autocomplete="off" aria-describedby="name-hint">
+    <p class="project-hint" id="name-hint">留空时使用“新建 + 当前日期时间”命名。</p>
+    <fieldset hidden>
+      <legend>保存位置</legend>
+      <div class="project-options">
+        <label><input type="radio" name="storage" value="browser" checked>浏览器</label>
+        <label><input type="radio" name="storage" value="disk">本地磁盘</label>
+      </div>
+      <p class="project-hint" data-storage-hint></p>
+    </fieldset>
+    <div class="project-actions">
+      <button type="button" data-cancel>取消</button>
+      <button type="submit">创建项目</button>
+    </div>
+  </form>
+  <p role="alert"></p>
+</dialog>

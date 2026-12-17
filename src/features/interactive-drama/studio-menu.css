@@ -1,0 +1,117 @@
+.studio-menu { display: flex; flex: none; gap: 1px; }
+.studio-menu button, .studio-popup button {
+  color: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+.studio-popup {
+  position: fixed;
+  z-index: 9999;
+  width: min(252px, calc(100vw - 12px));
+  max-height: calc(100dvh - 64px);
+  overflow: auto;
+  padding: 5px;
+  background: white;
+  color: #1e293b;
+  border: 1px solid #dce3ee;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px #0f172a20, 0 2px 5px #0f172a0a;
+}
+.studio-popup button {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+}
+.studio-popup span { overflow: hidden; text-overflow: ellipsis; }
+.studio-popup small { font-size: 11px; opacity: .65; }
+.studio-popup svg { width: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.studio-popup hr { margin: 5px 4px; border-color: #94a3b838; }
+.studio-popup button:disabled { opacity: .4; cursor: default; }
+.studio-menu button:is(:hover,[aria-expanded=true]), .studio-popup button:enabled:is(:hover,:focus-visible) {
+  background: #3b82f61a;
+  color: #2563eb;
+}
+.dark .studio-popup { background: var(--popover); color: var(--popover-foreground); border-color: var(--border); }
+.dark .studio-menu button:is(:hover,[aria-expanded=true]), .dark .studio-popup button:enabled:is(:hover,:focus-visible) { color: var(--link); }
+.studio-toolbar, .studio-start, .studio-actions, .studio-end, .studio-zoom {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  white-space: nowrap;
+}
+.studio-toolbar {
+  height: 52px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  background: var(--card);
+  font-size: 13px;
+}
+.studio-toolbar.hidden { display: none; }
+.studio-start { gap: 12px; }
+.studio-toolbar .drama-brand-logo { width: 96px; }
+.studio-toolbar button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.studio-toolbar button:disabled { opacity: .36; cursor: default; }
+.studio-toolbar button:enabled:is(:hover,[aria-expanded=true]) { background: var(--accent); }
+.studio-toolbar svg {
+  width: 16px; height: 16px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.studio-actions { margin-inline: auto; }
+.studio-actions #btn-redo { margin-right: 8px; }
+.studio-zoom { gap: 0; border: 1px solid var(--border); border-radius: 7px; }
+.studio-toolbar .studio-zoom button { height: 28px; padding-inline: 6px; }
+#zoom-label { width: 56px; font-variant-numeric: tabular-nums; }
+#btn-theme[aria-pressed=true] .theme-moon,
+#btn-theme[aria-pressed=false] .theme-sun { display: none; }
+.studio-toolbar [data-menu="试玩"] { padding-inline: 3px; margin-left: -6px; }
+#quick-export { font-weight: 600; padding-inline: 15px; margin-left: 4px; }
+#quick-export:hover { background: var(--primary); opacity: .85; }
+#save-slot { min-width: 0; max-width: 24vw; }
+#save-slot:not(:empty) { flex: 0 1 240px; border-left: 1px solid var(--border); padding-left: 8px; overflow: hidden; }
+#drama-save-status .project-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#save-slot #drama-save-status { max-width: 100%; }
+.save-message { overflow: hidden; text-overflow: ellipsis; }
+.save-symbol { flex: 0 0 14px; text-align: center; }
+.studio-start #drama-save-status { max-width: 40vw; overflow: hidden; text-overflow: ellipsis; }
+.save-message, .save-symbol { color: var(--muted-foreground); font-size: 12px; }
+#drama-save-status[data-state=warning] :is(.save-message,.save-symbol) { color: var(--destructive); }
+.studio-toolbar [data-menu="菜单"]:not([hidden]), .studio-toolbar .drawer-toggle:not([hidden]) { display: none; }
+@media (max-width: 1200px) {
+  .studio-toolbar { gap: 2px; padding-inline: 8px; }
+  .studio-toolbar button:not([hidden]) { padding-inline: 7px; }
+  .studio-actions button span, .save-message { display: none; }
+}
+@media (max-width: 999px) {
+  .studio-toolbar .studio-menu, .studio-toolbar #btn-auto-layout { display: none; }
+  .studio-toolbar [data-menu="菜单"]:not([hidden]), .studio-toolbar .drawer-toggle:not([hidden]) { display: inline-flex; }
+  .studio-toolbar .drama-brand-logo { width: 82px; }
+}
+@media (max-width: 760px) {
+  .studio-toolbar .drama-brand-logo, .studio-toolbar .studio-zoom,
+  .studio-toolbar :is(#btn-undo,#btn-redo,.drawer-toggle):not([hidden]) { display: none; }
+  #save-slot:not(:empty) { border: none; padding: 0; max-width: 32vw; }
+}
+@media (max-width: 490px) {
+  .studio-toolbar #check-story { display: none; }
+  .studio-toolbar button:not([hidden]) { padding-inline: 5px; }
+  #quick-export { padding-inline: 9px; }
+}

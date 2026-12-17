@@ -1,0 +1,103 @@
+.drama-btn.gesture-marker {
+  display:grid;
+  place-items:center;
+  box-sizing:border-box;
+  aspect-ratio:1;
+  height:auto!important;
+  min-height:0;
+  min-width:0;
+  padding:0!important;
+  overflow:visible;
+  background:transparent!important;
+  border:none!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  clip-path:none;
+  user-select:none;
+}
+.stage-btn-wrapper:has(> .gesture-marker) {height:auto!important;aspect-ratio:1}
+.marker-art {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:visible;
+  pointer-events:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+  color:var(--marker-color,#22c3ff);
+  filter:drop-shadow(0 2px 3px #0008);
+}
+.marker-frame {
+  fill:#102139;
+  fill:color-mix(in srgb,currentColor 16%,#071121 84%);
+  stroke:currentColor;
+  stroke-width:1.9;
+}
+.marker-symbol {stroke:#fff;stroke-width:2.65}
+.marker-detail {stroke:color-mix(in srgb,currentColor 72%,white);stroke-width:3}
+.gesture-marker > .marker-art {position:absolute;inset:0}
+.gesture-marker > .marker-badge {inset:auto -5% -2% auto;width:48%;height:48%}
+.gesture-marker > img {width:100%;height:100%;position:absolute;object-fit:contain;pointer-events:none}
+.gesture-marker:focus-visible {outline:2px solid white;outline-offset:2px}
+.gesture-marker:hover .marker-frame {stroke-width:3}
+.gesture-marker:active .marker-art {scale:.94}
+.gesture-caption,.gesture-coordinates,.marker-instruction {
+  position:absolute;
+  left:50%;
+  top:calc(100% + 2px);
+  transform:translateX(-50%);
+  padding:2px 6px;
+  border-radius:6px;
+  background:#060e1be6;
+  color:white;
+  font:600 10px/1.3 system-ui;
+  white-space:nowrap;
+  text-shadow:none;
+  letter-spacing:normal;
+  pointer-events:none;
+}
+.gesture-coordinates {top:calc(100% + 21px);color:#ffd184;font-size:9px;visibility:hidden}
+.stage-btn-wrapper:is(:hover,:focus-within,.is-selected-choice) .gesture-coordinates {visibility:visible}
+.marker-instruction {top:auto;bottom:calc(100% + 3px)}
+.delivery-default {display:block;width:100%;aspect-ratio:1}
+.gesture-marker [data-kind=hold] .marker-detail {
+  stroke-dasharray:85;
+  stroke-dashoffset:var(--hold-offset,0);
+}
+@keyframes marker-slide {to{translate:3px 0}}
+@keyframes marker-rise {to{translate:0 -3px;opacity:.45}}
+@keyframes marker-beat {to{scale:.84}}
+@keyframes marker-turn {to{rotate:360deg}}
+@media (prefers-reduced-motion:no-preference) {
+  .gesture-marker [data-kind=swipe] .marker-symbol,
+  .gesture-marker [data-kind=chase] .marker-symbol,
+  .gesture-marker [data-kind=dodge] .marker-symbol {animation:marker-slide .7s ease-in-out infinite alternate}
+  .gesture-marker [data-kind=rhythm] .marker-detail {animation:marker-rise .6s ease-in-out infinite alternate}
+  .gesture-marker [data-kind=repeat] .marker-symbol,
+  .gesture-marker [data-kind=click] .marker-detail {transform-origin:center;animation:marker-beat .45s ease-in-out infinite alternate}
+  .gesture-marker [data-kind=auto] .marker-detail {transform-origin:center;animation:marker-turn 4s linear infinite}
+}
+.delivery-zone {position:absolute;box-sizing:border-box;border:1px dashed #79b5ed;border-radius:8px;background:#19273945;pointer-events:none;display:grid;align-items:end;justify-items:center;color:white}
+.delivery-zone span,.delivery-item small {background:#111a;color:white;border-radius:4px;padding:2px 5px;font:11px/1.3 system-ui}
+.delivery-zone.delivery-ready {background:#38ad7144;border-color:#79e5b3}
+.drama-btn.delivery-item {display:grid;justify-items:center;align-items:center;gap:3px;min-height:0;aspect-ratio:1;background:transparent!important;border:0!important;padding:0!important;box-shadow:none;backdrop-filter:none;clip-path:none;touch-action:none;cursor:grab;overflow:visible;user-select:none}
+.delivery-item img {width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.delivery-item span {font-size:clamp(16px,4vw,42px)}
+.delivery-item small {position:absolute;top:100%}
+.delivery-zone.delivery-zone-editable {pointer-events:auto;touch-action:none;user-select:none;cursor:grab}
+.delivery-zone.delivery-zone-editable:active {cursor:grabbing}
+
+.delivery-zone > img {width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.delivery-zone-resize {position:absolute;right:0;bottom:0;width:16px;height:16px;line-height:12px;background:#1676cd;color:white;border:1px solid white;border-radius:4px;cursor:nwse-resize;touch-action:none}
+button[data-gesture="fishing"] {touch-action:none;-webkit-touch-callout:none}
+.gesture-marker .fishing-progress {
+  stroke:color-mix(in srgb,currentColor 65%,white);
+  stroke-width:4;
+  stroke-dasharray:100;
+  stroke-dashoffset:var(--charge-offset,100);
+  stroke-linecap:butt;
+  transform:rotate(-90deg);
+  transform-origin:center;
+}

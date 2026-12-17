@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OpenDrama Studio</title>
+    <script>
+      // Restore the canvas theme before the editor bundle loads.
+      try {
+        if (localStorage.getItem("opendrama.theme") === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+      } catch {
+        // Embedded studios may have no storage access.
+      }
+    </script>
+    <style>
+      html.dark { --background: #151618; --foreground: #eceef1; background: var(--background); }
+    </style>
+  </head>
+  <body class="flex flex-col h-screen w-screen overflow-hidden">
+    <div class="initial-loading" role="status" style="position:fixed;inset:0;z-index:99999;display:grid;place-content:center;justify-items:center;gap:12px;background:var(--background);color:var(--foreground);font:14px system-ui,sans-serif">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="14" fill="none" stroke="#dbeafe" stroke-width="3"/>
+        <circle cx="18" cy="18" r="14" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="34 54">
+          <animateTransform attributeName="transform" type="rotate" from="0 18 18" to="360 18 18" dur=".85s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      正在加载互动剧片段…
+    </div>
+    <script type="module" src="/src/features/interactive-drama/local-entry.ts"></script>
+  </body>
+</html>

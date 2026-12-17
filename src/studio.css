@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@custom-variant dark (&:is(.dark *));
+@custom-variant hover (&:hover);
+
+@theme inline {
+  --font-sans: "Geist Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --color-background:var(--background);--color-foreground:var(--foreground);--color-card:var(--card);--color-card-foreground:var(--card-foreground);--color-popover:var(--popover);--color-popover-foreground:var(--popover-foreground);--color-primary:var(--primary);--color-primary-foreground:var(--primary-foreground);--color-secondary:var(--secondary);--color-secondary-foreground:var(--secondary-foreground);--color-muted:var(--muted);--color-muted-foreground:var(--muted-foreground);--color-accent:var(--accent);--color-accent-foreground:var(--accent-foreground);--color-destructive:var(--destructive);--color-border:var(--border);--color-input:var(--input);--color-ring:var(--ring);--radius-sm:6px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;
+}
+:root {
+  color-scheme: light;
+  --background: #f7f8fa;
+  --foreground: #111;
+  --card: #fff;
+  --card-foreground: #111;
+  --popover: #fff;
+  --popover-foreground: #111;
+  --primary: #111;
+  --primary-foreground: #fff;
+  --secondary: #f0f1f4;
+  --secondary-foreground: #24272e;
+  --muted: #f3f4f6;
+  --muted-foreground: #626874;
+  --accent: #e9ecf1;
+  --accent-foreground: #111;
+  --destructive: #b34242;
+  --border: #e0e3e9;
+  --input: #dce0e7;
+  --ring: #4169e1;
+  --link: #1765f5;
+  --radius: 12px;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --background: #151618;
+  --foreground: #eceef1;
+  --card: #222326;
+  --card-foreground: var(--foreground);
+  --popover: #28292d;
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: #303135;
+  --secondary-foreground: var(--foreground);
+  --muted: #2b2c30;
+  --muted-foreground: #b7bbc4;
+  --accent: #393c43;
+  --accent-foreground: var(--foreground);
+  --destructive: #ff899c;
+  --border: #3c3e44;
+  --divider: #222326;
+  --input: #52555e;
+  --ring: #74aaff;
+  --link: #91baff;
+}
+
+body{margin:0;font-family:var(--font-sans);color:var(--foreground);background:var(--background)}

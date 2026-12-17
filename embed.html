@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>嵌入 OpenDrama</title>
+<style>body{margin:0;font:14px system-ui}header{display:flex;gap:16px;align-items:center;height:44px;padding:0 16px}main{height:calc(100dvh - 44px)}</style></head>
+<body><header><strong>OpenDrama SDK</strong><input type="file" accept="image/*,video/*" disabled><button disabled>试玩</button><output>加载中…</output></header><main></main>
+<script type="module">
+import {createStudio} from "./sdk/index.js"
+const input=document.querySelector("input"), preview=document.querySelector("button"), status=document.querySelector("output")
+const studio=createStudio({container:document.querySelector("main"),src:"./index.html",
+  onReady(){input.disabled=preview.disabled=false;status.textContent="已连接"},
+  onError(){status.textContent="打开失败，请刷新重试"}})
+input.onchange=async()=>{if(input.files[0])try{await studio.importFile(input.files[0]);status.textContent="已导入"}catch{status.textContent="导入失败"}}
+preview.onclick=()=>studio.preview().catch(()=>{status.textContent="请先将素材拖入画布创建片段"})
+</script></body></html>

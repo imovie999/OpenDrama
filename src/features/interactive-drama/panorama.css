@@ -1,0 +1,29 @@
+.panorama-canvas { position:absolute; inset:0; width:100%; height:100%; z-index:5; touch-action:none; cursor:grab; }
+.panorama-controls { position:absolute; bottom:6%; left:50%; transform:translateX(-50%); z-index:11; display:grid; justify-items:center; gap:8px; color:#f5d092; }
+.panorama-controls button { padding:6px 14px; background:#18120dcc; border:1px solid #93703c; border-radius:20px; color:inherit; font:600 14px Georgia,serif; cursor:pointer; }
+.panorama-controls input { width:min(230px,55vw); accent-color:#d7ad69; }
+.panorama-controls[hidden],.panorama-canvas[hidden],.panorama-controls input[hidden] { display:none!important; }
+.panorama-explore {position:absolute;inset:0;z-index:60;pointer-events:auto;background:#111827;color:white}
+.panorama-explore > span,.panorama-explore > button {position:absolute;z-index:15;top:12px;padding:6px 10px;border-radius:8px;background:#111827dd;font:12px system-ui}
+.panorama-explore > span {left:10px;max-width:68%}
+.panorama-explore > button {right:10px;color:white;cursor:pointer}
+.panorama-thumbnail {display:block;width:100%;aspect-ratio:2;object-fit:contain;margin:8px 0;border-radius:8px}
+.drama-btn.panorama-marker {display:grid;place-items:center;box-sizing:border-box;width:48px!important;height:48px!important;min-width:0;min-height:0;padding:0 0 4px!important;background:#0b2631ed!important;color:white!important;border:2px solid var(--marker-color,#2dd4bf)!important;border-radius:50%!important;clip-path:none;overflow:visible;box-shadow:none;backdrop-filter:none;font:700 15px/1 system-ui;letter-spacing:-.6px}
+.panorama-marker::before {content:'';position:absolute;left:10%;right:10%;top:43%;height:28%;border:1.6px solid var(--marker-color,#2dd4bf);border-top-color:transparent;border-radius:50%}
+.panorama-marker::after {content:'';position:absolute;right:10%;top:44%;width:0;height:0;border-left:4px solid transparent;border-right:2px solid transparent;border-bottom:5px solid var(--marker-color,#2dd4bf);transform:rotate(18deg)}
+.stage-btn-wrapper:has(> .panorama-marker){width:48px!important;height:48px!important;border-radius:50%}
+.panorama-explore progress {display:block;width:100%;height:5px;margin-top:5px;accent-color:#79d4ff}
+.panorama-inline-preview {position:relative;isolation:isolate;width:100%;aspect-ratio:2;overflow:hidden;border-radius:8px;margin:8px 0}
+.panorama-inline-preview > img {width:100%;height:100%;object-fit:cover;user-select:none}
+.panorama-inline-preview .panorama-controls {bottom:3%;pointer-events:none}
+.panorama-inline-preview .panorama-controls input {width:110px;pointer-events:auto}
+.panorama-inline-preview .panorama-canvas,.panorama-explore .panorama-canvas {pointer-events:auto}
+.panorama-canvas:active {cursor:grabbing}
+.panorama-explore > .panorama-playback-hud {top:auto;bottom:6%;left:50%;transform:translateX(-50%);display:grid;justify-items:center;gap:12px;width:min(68%,360px);max-width:none;padding:0;background:transparent;color:#f4d89c;text-align:center;pointer-events:none;font:600 15px/1.4 system-ui;text-shadow:0 1px 4px #000}
+.panorama-playback-hud > span {padding:3px 12px;border-radius:18px;background:#20160799}
+.panorama-playback-hud progress {appearance:none;width:100%;height:10px;border:0;border-radius:10px;background:#241d15;overflow:hidden}
+.panorama-playback-hud progress::-webkit-progress-bar {background:#241d15}
+.panorama-playback-hud progress::-webkit-progress-value {background:#edce91;border-radius:10px}
+.panorama-playback-hud progress::-moz-progress-bar {background:#edce91}
+.panorama-explore .panorama-controls {width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.panorama-explore > button[hidden] {display:none}

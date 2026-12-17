@@ -1,0 +1,28 @@
+import { expect, it } from "vitest"
+import { createSegmentIndicator } from "./segment-indicator.js"
+
+it("tracks video buffering, image readiness and failures across branch changes", () => {
+  const stage = document.createElement("div")
+  const video = document.createElement("video")
+  const image = document.createElement("img")
+  stage.append(video, image)
+  const indicator = createSegmentIndicator(video, image)
+  const status = stage.querySelector('[role="status"]')
+  indicator.begin("video")
+  indicator.bind()
+  expect(status.hidden).toBe(false)
+  video.dispatchEvent(new Event("canplay"))
+  expect(status.hidden).toBe(true)
+  video.dispatchEvent(new Event("waiting"))
+  expect(status.hidden).toBe(false)
+  indicator.begin("image")
+  indicator.bind()
+  video.dispatchEvent(new Event("playing"))
+  expect(status.hidden).toBe(false)
+  image.dispatchEvent(new Event("error"))
+  expect(status.querySelector(".drama-loading-spinner").hidden).toBe(true)
+  image.dispatchEvent(new Event("load"))
+  expect(status.hidden).toBe(true)
+  indicator.begin("demo")
+  expect(status.hidden).toBe(true)
+})
